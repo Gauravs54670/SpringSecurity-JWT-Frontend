@@ -1,0 +1,162 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: #0b0a0a;
+    color: #fff;
+}
+
+.login-header-container{
+    width: 100%;
+    height: 100px;
+    border: 2px solid rgba(95, 92, 92, 0.596);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.login-header-container h1{
+    text-align: center;
+    line-height: 1.2;
+    font-weight: normal;
+    color: rgba(95, 92, 92, 0.596);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+}
+.login-header-container h1:hover {
+  color: #fff;
+  text-shadow: 
+    0 0 8px rgba(0, 255, 55, 0.8),
+    0 0 15px rgba(0, 255, 55, 0.6),
+    0 0 25px rgba(0, 255, 55, 0.4);
+  transition: all 0.3s ease-in-out;
+}
+.login-container {
+    display: flex;
+    justify-content: center;   /* horizontal center */
+    align-items: center;       /* vertical center */
+    height: calc(100vh - 100px); /* ✅ subtract header height */
+    flex-direction: column;    /* stack header + body */
+}
+
+.login-body-container {
+    width: 450px;
+    height: 500px;
+    padding: 20px;
+    border: 2px solid #00ff37;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 5px #00ff37;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+.login-body-container:hover {
+    transform: scale(1);
+    box-shadow: 0 0 10px #00ff37;
+}
+.form-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+label {
+    font-family: "Poppins", sans-serif;  /* change font family */
+    font-size: 18px;                     /* increase font size */
+    font-weight: 600;                    /* make it bolder */
+    color: #ffffff;                      /* optional: change text color */
+    margin-bottom: 8px;                  /* spacing */
+}
+.form-group label {
+    min-width: 150px;   /* keep labels aligned */
+    color: #fff;
+    font-weight: bold;
+}
+.form-group label span{
+    color: red;
+}
+.form-group input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #00ff37;
+    border-radius: 4px;
+    background: #111;
+    color: #fff;
+}
+.form-group input:focus {
+    border-color: #00ff37;
+    outline: none;
+    box-shadow: 0 0 5px #00ff37;
+}
+#login-btn, #forgotPassword-btn, #signUp-btn {
+    width: 100%;
+    height: 45px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    background: #00ff37;
+    color: #111;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+}
+#login-btn:hover, #forgotPassword-btn:hover, #signUp-btn:hover {
+    background: #00cc30;
+}
+#login-heading {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 28px;       /* smaller so text fits */
+    letter-spacing: 0.05em;
+    font-weight: normal;
+    color: rgba(95, 92, 92, 0.9);
+    margin-top: 20px;
+    white-space: nowrap;      /* ❌ prevent text wrapping */
+    overflow: hidden;         /* hide extra text */
+    text-overflow: ellipsis;  /* add "..." if it’s too long */
+    max-width: 100%;          /* respect form width */
+    text-align: center;       /* center text */
+}
+#login-heading:hover {
+    color: #fff;
+    text-shadow: 
+      0 0 8px rgba(0, 255, 55, 0.8),
+      0 0 15px rgba(0, 255, 55, 0.6),
+      0 0 25px rgba(0, 255, 55, 0.4);
+    transition: all 0.3s ease-in-out;
+}
+/* Loader full screen overlay */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(11, 10, 10, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Spinning circle */
+.loader {
+    border: 6px solid #111;
+    border-top: 6px solid #00ff37;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
